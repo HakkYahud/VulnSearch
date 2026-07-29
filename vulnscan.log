@@ -14,3 +14,125 @@ FileNotFoundError: [Errno 2] No such file or directory: 'previous_run.json'
 2026-07-29 10:47:17,053 __main__ INFO === scan end ===
 2026-07-29 10:47:17,084 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
 2026-07-29 10:47:20,100 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-26T01%3A47%3A08.290Z&pubEndDate=2026-07-29T01%3A47%3A08.290Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:38:24,173 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:38:24,197 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:38:24,782 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:38:24,796 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:38:24,796 __main__ ERROR Unable to read state file
+Traceback (most recent call last):
+  File "/Users/olivier/Documents/Programming/Python/TVulnLookup/vulnSearch.py", line 127, in load_state
+    with open(SAVE_FILE) as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'kev_run.json'
+2026-07-29 11:38:24,797 __main__ INFO No previous run found.
+2026-07-29 11:38:24,797 __main__ INFO New KEV entries: 1655
+2026-07-29 11:38:24,797 __main__ INFO KEV total: 1655
+2026-07-29 11:38:24,797 __main__ INFO === save in file ===
+2026-07-29 11:38:24,797 __main__ INFO === scan end ===
+2026-07-29 11:38:24,823 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:38:27,885 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-26T02%3A38%3A24.172Z&pubEndDate=2026-07-29T02%3A38%3A24.172Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:39:54,896 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:39:54,916 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:39:55,015 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:39:55,067 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:39:55,068 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:39:55,068 __main__ INFO New KEV entries: 0
+2026-07-29 11:39:55,068 __main__ INFO KEV total: 0
+2026-07-29 11:39:55,068 __main__ INFO === save in file ===
+2026-07-29 11:39:55,068 __main__ INFO === scan end ===
+2026-07-29 11:39:55,072 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:39:58,036 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-26T02%3A39%3A54.896Z&pubEndDate=2026-07-29T02%3A39%3A54.896Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:47:45,479 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:47:45,503 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:47:45,652 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:47:45,690 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:47:45,690 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:47:45,691 __main__ INFO New KEV entries: 0
+2026-07-29 11:47:45,691 __main__ INFO KEV total: 0
+2026-07-29 11:47:45,691 __main__ INFO === save in file ===
+2026-07-29 11:47:45,691 __main__ INFO === scan end ===
+2026-07-29 11:47:45,723 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:47:49,442 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-28T21%3A17%3A25.783&pubEndDate=2026-07-29T02%3A47%3A45.479Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:48:08,955 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:48:08,963 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:48:09,480 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:48:10,618 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:48:10,619 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:48:10,619 __main__ INFO New KEV entries: 0
+2026-07-29 11:48:10,619 __main__ INFO KEV total: 0
+2026-07-29 11:48:10,619 __main__ INFO === save in file ===
+2026-07-29 11:48:10,620 __main__ INFO === scan end ===
+2026-07-29 11:48:10,625 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:48:13,872 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-28T21%3A17%3A25.784&pubEndDate=2026-07-29T02%3A48%3A08.955Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:48:51,434 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:48:51,453 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:48:51,991 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:48:56,274 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:48:56,274 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:48:56,274 __main__ INFO New KEV entries: 0
+2026-07-29 11:48:56,274 __main__ INFO KEV total: 0
+2026-07-29 11:48:56,274 __main__ INFO === save in file ===
+2026-07-29 11:48:56,275 __main__ INFO === scan end ===
+2026-07-29 11:48:56,278 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:48:59,236 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-28T21%3A17%3A25.784&pubEndDate=2026-07-29T02%3A48%3A51.433Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:50:51,265 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:50:51,287 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:50:52,026 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:50:56,286 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:50:56,286 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:50:56,287 __main__ INFO New KEV entries: 0
+2026-07-29 11:50:56,287 __main__ INFO KEV total: 0
+2026-07-29 11:50:56,287 __main__ INFO === save in file ===
+2026-07-29 11:50:56,287 __main__ INFO === scan end ===
+2026-07-29 11:50:56,291 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:50:59,491 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-26T02%3A50%3A51.265Z&pubEndDate=2026-07-29T02%3A50%3A51.265Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:53:43,784 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:53:43,811 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:53:43,944 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:53:43,960 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:53:43,960 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:53:43,961 __main__ INFO New KEV entries: 0
+2026-07-29 11:53:43,961 __main__ INFO KEV total: 0
+2026-07-29 11:53:43,961 __main__ INFO === save in file ===
+2026-07-29 11:53:43,961 __main__ INFO === scan end ===
+2026-07-29 11:56:31,167 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:56:31,191 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:56:31,316 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:56:31,352 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:56:31,353 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:56:31,353 __main__ INFO New KEV entries: 0
+2026-07-29 11:56:31,353 __main__ INFO KEV total: 0
+2026-07-29 11:56:31,353 __main__ INFO === save in file ===
+2026-07-29 11:56:31,353 __main__ INFO === scan end ===
+2026-07-29 11:57:47,928 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:57:47,958 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:57:48,057 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:57:48,109 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:57:48,110 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:57:48,110 __main__ INFO New KEV entries: 0
+2026-07-29 11:57:48,110 __main__ INFO KEV total: 0
+2026-07-29 11:57:48,110 __main__ INFO === save in file ===
+2026-07-29 11:57:48,110 __main__ INFO === scan end ===
+2026-07-29 11:57:48,130 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:57:51,364 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-28T21%3A17%3A25.784&pubEndDate=2026-07-29T02%3A57%3A47.928Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:58:35,145 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:58:35,171 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:58:35,275 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:58:35,302 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:58:35,303 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:58:35,303 __main__ INFO New KEV entries: 0
+2026-07-29 11:58:35,303 __main__ INFO KEV total: 0
+2026-07-29 11:58:35,303 __main__ INFO === save in file ===
+2026-07-29 11:58:35,303 __main__ INFO === scan end ===
+2026-07-29 11:58:35,306 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:58:38,270 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-27T12%3A16%3A46.548&pubEndDate=2026-07-29T02%3A58%3A35.144Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
+2026-07-29 11:58:41,568 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 11:58:41,576 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 11:58:41,669 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 11:58:41,693 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 11:58:41,693 __main__ INFO Found 0 new KEV entries
+2026-07-29 11:58:41,693 __main__ INFO New KEV entries: 0
+2026-07-29 11:58:41,693 __main__ INFO KEV total: 0
+2026-07-29 11:58:41,693 __main__ INFO === save in file ===
+2026-07-29 11:58:41,694 __main__ INFO === scan end ===
+2026-07-29 11:58:41,697 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 11:58:44,566 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-28T21%3A17%3A25.784&pubEndDate=2026-07-29T02%3A58%3A41.567Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None

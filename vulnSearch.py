@@ -11,7 +11,8 @@ SEARCHTIME = SEARCHTIME.isoformat(timespec="milliseconds").replace("+00:00", "Z"
 NOW = NOW.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
-SAVE_FILE = Path("previous_run.json")
+KEV_FILE = Path("kev_run.json")
+NVD_FILE = Path("nvd_run.json")
 
 logging.basicConfig(
     filename="vulnscan.log",
@@ -46,12 +47,12 @@ class VulnerabilityClient:
 
         logger.info("=== save in file ===")
         if all_vulns:
-            self.save_last_kev(all_vulns[0])
+            self.save_last_run(all_vulns[0], "kev")
 
         logger.info("=== scan end ===")
         return vulns
 
-    def get_nvd(self):
+    def get_nvd(self, startDate=SEARCHTIME):
         vulnerabilities = []
         start = 0
         results_per_page = 100
@@ -60,7 +61,7 @@ class VulnerabilityClient:
             params = {
                 "cvssV3Severity": "CRITICAL",
                 "cvssV3Metrics": "AV:N/AC:L/PR:N/UI:N",
-                "pubStartDate": SEARCHTIME,
+                "pubStartDate": startDate,
                 "pubEndDate": NOW,
                 "resultsPerPage": results_per_page,
                 "startIndex": start
@@ -72,6 +73,11 @@ class VulnerabilityClient:
                 nvdFields = ["id", "product", "published", "versions", "baseScore", "vectorString"]
                 vulnObject = self.find_keys(vuln, nvdFields)
                 vulnerabilities.append(vulnObject)
+
+            if len(vulnerabilities) > 0:
+                self.save_last_run(vulnerabilities[-1], "nvd")
+            else:
+                print("No new vuln from NVD")
 
             return vulnerabilities
 
@@ -90,22 +96,23 @@ class VulnerabilityClient:
                     self.find_keys(i, keys, vulnObject)
         return vulnObject
 
-    def load_state(self):
-        try:
-            with open(SAVE_FILE) as f:
-                return json.load(f)
-        except Exception:
-            logger.exception("Unable to read state file")
-            return {}
 
+    def save_last_run(self, vuln, db):
 
-    def save_last_kev(self, vuln):
-        """Save information about the newest processed KEV entry."""
-        state = {
-            "last_cve": vuln["cveID"],
-            "date_added": vuln["dateAdded"],
-            "last_run": datetime.now(timezone.utc).isoformat(),
-        }
+        if db == "kev":
+            SAVE_FILE = KEV_FILE
+            state = {
+                "last_cve": vuln["cveID"],
+                "date_added": vuln["dateAdded"],
+                "last_run": datetime.now(timezone.utc).isoformat(),
+            }
+        elif db == "nvd":
+            SAVE_FILE = NVD_FILE
+            state = {
+                "last_cve": vuln["id"],
+                "date_added": vuln["published"],
+                "last_run": datetime.now(timezone.utc).isoformat(),
+            }
 
         try:
             with open(SAVE_FILE, "w") as f:
@@ -113,13 +120,25 @@ class VulnerabilityClient:
         except Exception:
             logger.exception("Unable to save state file")
 
+    def load_state(self, db):
+        if db == "kev":
+            SAVE_FILE = KEV_FILE
+        elif db == "nvd":
+            SAVE_FILE = NVD_FILE
+
+        try:
+            with open(SAVE_FILE) as f:
+                return json.load(f)
+        except Exception:
+            logger.exception("Unable to read state file")
+            return {}
 
     def get_new_kev_entries(self, vulnerabilities):
         """
         Return only KEV entries added since the previous run.
         """
 
-        state = self.load_state()
+        state = self.load_state("kev")
         last_cve = state.get("last_cve")
 
         # First execution
@@ -141,6 +160,10 @@ class VulnerabilityClient:
         logger.info("Found %d new KEV entries", len(new_entries))
         return new_entries
 
+    def get_new_nvd_entries(self, vulnerabilities):
+        state = self.load_state("nvd")
+
+
 
 if __name__ == "__main__":
     print("--- KEV ---")
@@ -149,6 +172,11 @@ if __name__ == "__main__":
         print(f"{v['cveID']} | {v.get('vendorProject')} {v.get('product')}")
 
     print("--- NVD ---")
-    for n in client.get_nvd():
+    nvd_save_info = client.load_state("nvd")
+    nvd_date = datetime.fromisoformat(nvd_save_info.get("date_added"))
+    new_date = nvd_date + timedelta(milliseconds=1)
+    new_date_search = new_date.isoformat(timespec='milliseconds')
+
+    for n in client.get_nvd(new_date_search):
         print(n)
 

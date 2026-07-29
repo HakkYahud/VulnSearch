@@ -173,10 +173,15 @@ if __name__ == "__main__":
 
     print("--- NVD ---")
     nvd_save_info = client.load_state("nvd")
-    nvd_date = datetime.fromisoformat(nvd_save_info.get("date_added"))
-    new_date = nvd_date + timedelta(milliseconds=1)
-    new_date_search = new_date.isoformat(timespec='milliseconds')
+    logger.info(nvd_save_info)
+    if nvd_save_info.get("date_added") is not None:
+        nvd_date = datetime.fromisoformat(nvd_save_info.get("date_added"))
+        new_date = nvd_date + timedelta(milliseconds=1)
+        new_date_search = new_date.isoformat(timespec='milliseconds')
 
-    for n in client.get_nvd(new_date_search):
-        print(n)
+        for n in client.get_nvd(new_date_search):
+            print(n)
+    else: 
+        for n in client.get_nvd():
+            print(n)
 

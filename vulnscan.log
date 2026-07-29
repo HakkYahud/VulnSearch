@@ -1,0 +1,16 @@
+2026-07-29 10:47:08,290 __main__ DEBUG GET https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+2026-07-29 10:47:08,317 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): www.cisa.gov:443
+2026-07-29 10:47:09,134 urllib3.connectionpool DEBUG https://www.cisa.gov:443 "GET /sites/default/files/feeds/known_exploited_vulnerabilities.json HTTP/1.1" 200 179096
+2026-07-29 10:47:17,052 __main__ INFO KEV fetched: 1655 entries
+2026-07-29 10:47:17,052 __main__ ERROR Unable to read state file
+Traceback (most recent call last):
+  File "/Users/olivier/Documents/Programming/Python/TVulnLookup/vulnSearch.py", line 95, in load_state
+    with open(SAVE_FILE) as f:
+FileNotFoundError: [Errno 2] No such file or directory: 'previous_run.json'
+2026-07-29 10:47:17,052 __main__ INFO No previous run found.
+2026-07-29 10:47:17,052 __main__ INFO New KEV entries: 1655
+2026-07-29 10:47:17,052 __main__ INFO KEV total: 1655
+2026-07-29 10:47:17,052 __main__ INFO === save in file ===
+2026-07-29 10:47:17,053 __main__ INFO === scan end ===
+2026-07-29 10:47:17,084 urllib3.connectionpool DEBUG Starting new HTTPS connection (1): services.nvd.nist.gov:443
+2026-07-29 10:47:20,100 urllib3.connectionpool DEBUG https://services.nvd.nist.gov:443 "GET /rest/json/cves/2.0?cvssV3Severity=CRITICAL&cvssV3Metrics=AV%3AN%2FAC%3AL%2FPR%3AN%2FUI%3AN&pubStartDate=2026-07-26T01%3A47%3A08.290Z&pubEndDate=2026-07-29T01%3A47%3A08.290Z&resultsPerPage=100&startIndex=0 HTTP/1.1" 200 None
